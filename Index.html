@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registro</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { padding-top: 0px; }
+    .avatar-preview { width:150px; height:150px; object-fit:cover; border-radius:8px; }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar bg-primary" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand" href="#"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="./Index.html">Registro</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/login.html">Iniciar sesión</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/user.html">Usuario</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="container">
+    <div class="row justify-content-center mt-5">
+      <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title mb-3">Crear cuenta</h3>
+
+            <div id="registerAlert"></div>
+
+            <form id="registerForm" novalidate>
+              <div class="mb-3">
+                <label for="name=name" class="form-label">Nombre completo</label>
+                <input type="text" class="form-control" id="name" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="name=email" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="email" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="name=password" class="form-control" id="password" minlength="6" required>
+                <div class="form-text">Mínimo 6 caracteres.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="name=confirmPassword" class="form-label">Confirmar contraseña</label>
+                <input type="password" class="form-control" id="confirmPassword" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="image" class="form-label">Foto (opcional)</label>
+                <input class="form-control" type="file" id="image" accept="image/*">
+                <div class="mt-2">
+                  <img id="imgPreview" class="avatar-preview d-none" alt="Preview">
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100">Registrarme</button>
+            </form>
+
+            <hr>
+            <p class="text-center mb-0">¿Ya tienes cuenta? <a href="pages/login.html">Inicia sesión</a></p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- SCRIPT: Registro -->
+  <script>
+  // Variables ya existentes
+  const registerForm = document.getElementById('registerForm');
+  const registerAlert = document.getElementById('registerAlert');
+  const imgInput = document.getElementById('image');
+  const imgPreview = document.getElementById('imgPreview');
+  let imageData = '';
+
+  // Cuando cambie la imagen
+  imgInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) { imageData = ''; imgPreview.classList.add('d-none'); return; }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      imageData = ev.target.result;
+      imgPreview.src = imageData;
+      imgPreview.classList.remove('d-none');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Alerta bootstrap
+  function showAlert(message, type='danger') {
+    registerAlert.innerHTML = `<div class="alert alert-${type} alert-dismissible" role="alert">
+      ${message}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>`;
+  }
+
+  // Guardar usuario al registrarse
+  registerForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+
+    if(password !== confirmPassword){
+      showAlert('Las contraseñas no coinciden','danger');
+      return;
+    }
+
+    // guardamos en localStorage
+    const userData = {
+      name: name,
+      email: email,
+      password: password,
+      image: imageData
+    };
+    localStorage.setItem('userData', JSON.stringify(userData));
+
+    showAlert('Usuario registrado correctamente','success');
+
+    // limpiar formulario
+    registerForm.reset();
+    imgPreview.classList.add('d-none');
+  });
+</script>

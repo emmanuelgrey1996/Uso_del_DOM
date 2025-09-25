@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Usuario</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { padding-top: 0px; }
+    .avatar { width: 200px; height:200px; object-fit:cover; border-radius:8px; display: block;  margin: 0 auto;   }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar bg-primary" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain3">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain3">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Registro</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Iniciar sesión</a></li>
+          <li class="nav-item"><a class="nav-link active" href="user.html">Usuario</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="container">
+    <div class="row justify-content-center mt-5">
+      <div class="col-md-6">
+        <div class="card shadow-sm text-center">
+          <div class="card-body">
+            <h3 class="card-title mb-3">Perfil de usuario</h3>
+            <img id="userImage" class="avatar mb-3" alt="Foto de usuario">
+            <h4 id="userName"></h4>
+            <p id="userEmail"></p>
+            <div id="userAlert"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+ <script>
+  const savedUser = JSON.parse(localStorage.getItem('userData'));
+  const isLoggedIn = localStorage.getItem('loggedIn');
+  const userName = document.getElementById('userName');
+  const userEmail = document.getElementById('userEmail');
+  const userImage = document.getElementById('userImage');
+  const userAlert = document.getElementById('userAlert');
+
+  // Si no hay usuario o no está logueado
+  if (!savedUser || isLoggedIn!=='true') {
+    userAlert.innerHTML = `<div class="alert alert-warning">
+      Debes iniciar sesión primero.
+    </div>`;
+    userName.textContent = '';
+    userEmail.textContent = '';
+    userImage.style.display = 'none';
+  } else {
+    userName.textContent = savedUser.name;
+    userEmail.textContent = savedUser.email;
+    if (savedUser.image) {
+      userImage.src = savedUser.image;
+      userImage.style.display = 'block';
+    } else {
+      userImage.src = 'https://via.placeholder.com/150x150?text=Sin+foto';
+      userImage.style.display = 'block';
+    }
+  }
+</script>
+
+
+</body>
+</html>
